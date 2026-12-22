@@ -1,0 +1,17 @@
+# Keep text files consistent across Windows, Mac and Linux
+* text=auto
+
+# Never alter these files
+*.mat          binary
+*.mlapp        binary
+*.mlappinstall binary
+*.gz           binary
+*.pdf          binary
+*.pptx         binary
+*.thmx         binary
+*.png          binary
+*.exe          binary
+*.dll          binary
+*.class        binary
+*.zip          binary
++mati/External/dicm2nii/pigz* binary

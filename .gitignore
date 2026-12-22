@@ -1,0 +1,19 @@
+# Fitted results: created when the example scripts run
+Examples/**/matiFitResults/
+
+# Eg08 reads the images in Eg02, so a local copy here is not needed
+Examples/Eg08_EXCHANGE/SamplePatientData/
+
+# Old packages; the installer in this folder is the current one
+/MATI.zip
++mati/Archive.zip
+
+# MATLAB, Office and system temporary files
+*.asv
+*.m~
+*.mex*.pdb
+slprj/
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini

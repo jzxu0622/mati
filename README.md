@@ -1,21 +1,51 @@
 # MATI (Microstructural Analysis of Tissues by Imaging)
----------------------------------------------------------------------------------------------------------------
-MATI (Microstructural Analysis of Tissues by Imaging) v1.0 is a GPU-accelerated toolbox for microstructural diffusion MRI simulation and data fitting with a user-friendly graphical user interface. MATI runs a Finite Difference simulation to simulate diffusion MRI signals arising from arbitrary modeled microstructural tissues and diffusion pulse sequences. As a general framework for data fitting, MATI fits any user-customized signal model to experimental data to extract parameters with a selection of fitting methods. 
 
-MATI was developed by Dr. Junzhong Xu at Vanderbilt University Medical Center. Please send your comments or questions to Junzhong (JZ) Xu (junzhong.xu@vanderbilt.edu)
----------------------------------------------------------------------------------------------------------------
+MATI v1.1 is a GPU-accelerated MATLAB toolbox for microstructural diffusion MRI simulation and data fitting with a user-friendly graphical user interface. MATI runs a Finite Difference simulation to simulate diffusion MRI signals arising from arbitrary modeled microstructural tissues and diffusion pulse sequences. As a general framework for data fitting, MATI fits any user-customized signal model to experimental data to extract parameters with a selection of fitting methods. The included microstructural models are IMPULSED, JOINT, EXCHANGE, VERDICT, and MRI-cytometry.
 
-# Files
-MATI is distributed as a MATLAB App. It contains the following files:
-1. MATI.mlappinstall is the installation file. 
-2. MATI_Guide.pdf is a quick guide about how to use MATI for simulation and data fitting with GUI screenshots. 
-3. Examples.zip can be extracted to an Example folder that contains example code and data showing how to use MATI scripts. It can be downloaded from the release v1.0. 
-4. LICENSE.md is the license file. 
+MATI was developed by Dr. Junzhong Xu at Vanderbilt University Medical Center. Please send your comments or questions to Junzhong (JZ) Xu (junzhong.xu@vanderbilt.edu).
+
+# Get started
+
+**Everything is on this page: the installer, the source code, and the examples with their data.** You do not need to download anything from the Releases page.
+
+1. **Download.** Click the green **Code** button at the top of this page, choose **Download ZIP**, and unzip it. If you use git, run `git clone https://github.com/jzxu0622/mati.git` instead.
+2. **Use the GUI.** In MATLAB, go to the **APPS** tab, click **Install App**, and choose `MATI.mlappinstall`. MATI then appears in your list of apps. See `MATI_Guide.pdf` for a walk-through with screenshots.
+3. **Use scripts.** Add the unzipped folder (the one that contains `+mati`) to the MATLAB path, go to an example folder, and run the example. You do not need to install the app for this.
+
+   ```matlab
+   addpath('C:\path\to\mati')      % the folder that contains +mati
+   cd('C:\path\to\mati\Examples\Eg02_IMPULSED')
+   Eg02_IMPULSED
+   ```
+
+# Requirements
+
+- MATLAB R2024b is recommended. MATI v1.1 was tested on Windows with R2024b and R2025b. The GUI may not display correctly in some other versions.
+- MATLAB toolboxes: Optimization, Global Optimization, Statistics and Machine Learning, Image Processing, and Parallel Computing.
+- A supported GPU is optional. If you do not have one, set the `useGPU` option to `'n'`.
+
+# What is in this repository
+
+| File or folder | Description |
+| --- | --- |
+| `MATI.mlappinstall` | Installer for the MATI app (GUI) |
+| `MATI_Guide.pdf` | Quick guide to simulation and data fitting with the GUI |
+| `Examples/` | Example scripts and sample data; see [Examples/README.md](Examples/README.md) |
+| `+mati/` | Source code of the MATI package |
+| `matiGUI.mlapp` | Source of the GUI |
+| `LICENSE.md` | License |
+
+# What is new in v1.1
+
+- The full source code and all examples are now on the main page.
+- The EXCHANGE models are included in the package and the GUI, with an example (Eg08).
+- The GUI now fits VERDICT, shows a message for options that are not included yet, uses edited tissue parameters and T2 in simulations, and follows the GPU setting.
+- IMPULSED, JOINT, and EXCHANGE now share the same default dictionary (parameter ranges and steps) and prior distribution, so fitted values can differ slightly from v1.0.
+- Polynomial regression, Bayesian fitting without a GPU, and SIR-qMT fitting were fixed.
 
 # References
-If you use MATI, either in a whole or partially, please cite 
+
+If you use MATI, either in whole or in part, please cite
+
 1. this source code: https://github.com/jzxu0622/mati
-2. The MATI paper: https://arxiv.org/abs/2411.04401 
-
-
-
+2. the MATI paper: https://arxiv.org/abs/2411.04401
