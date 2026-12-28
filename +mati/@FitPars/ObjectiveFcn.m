@@ -9,8 +9,8 @@ function out = ObjectiveFcn(parms, this, ydata, sigma)
     elseif ~isscalar(sigma) , error('%s: The input noise sigma should be a scalar here',mfilename) ; 
     end
     
-    % calculate theory predicted signal
-    E = feval(this.model.FcnSignal, parms, this.model) ; 
+    % calculate theory predicted signal, normalized in the same way as the acquired data
+    E = mati.dMRI.NormalizeSignal(feval(this.model.FcnSignal, parms, this.model)', this.model.pulse, this.fitopts, true)' ; 
        
     % calculate cost function based on different noise models
     switch lower(this.fitopts.noiseModel)

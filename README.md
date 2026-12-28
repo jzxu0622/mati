@@ -1,6 +1,6 @@
 # MATI (Microstructural Analysis of Tissues by Imaging)
 
-MATI v1.1 is a GPU-accelerated MATLAB toolbox for microstructural diffusion MRI simulation and data fitting with a user-friendly graphical user interface. MATI runs a Finite Difference simulation to simulate diffusion MRI signals arising from arbitrary modeled microstructural tissues and diffusion pulse sequences. As a general framework for data fitting, MATI fits any user-customized signal model to experimental data to extract parameters with a selection of fitting methods. The included microstructural models are IMPULSED, JOINT, EXCHANGE, VERDICT, and MRI-cytometry.
+MATI v1.1.1 is a GPU-accelerated MATLAB toolbox for microstructural diffusion MRI simulation and data fitting with a user-friendly graphical user interface. MATI runs a Finite Difference simulation to simulate diffusion MRI signals arising from arbitrary modeled microstructural tissues and diffusion pulse sequences. As a general framework for data fitting, MATI fits any user-customized signal model to experimental data to extract parameters with a selection of fitting methods. The included microstructural models are IMPULSED, JOINT, EXCHANGE, VERDICT, and MRI-cytometry.
 
 MATI was developed by Dr. Junzhong Xu at Vanderbilt University Medical Center. Please send your comments or questions to Junzhong (JZ) Xu (junzhong.xu@vanderbilt.edu).
 
@@ -20,7 +20,7 @@ MATI was developed by Dr. Junzhong Xu at Vanderbilt University Medical Center. P
 
 # Requirements
 
-- MATLAB R2024b is recommended. MATI v1.1 was tested on Windows with R2024b and R2025b. The GUI may not display correctly in some other versions.
+- MATLAB R2024b is recommended. MATI v1.1.1 was tested on Windows with R2024b and R2025b. The GUI may not display correctly in some other versions.
 - MATLAB toolboxes: Optimization, Global Optimization, Statistics and Machine Learning, Image Processing, and Parallel Computing.
 - A supported GPU is optional. If you do not have one, set the `useGPU` option to `'n'`.
 
@@ -34,6 +34,13 @@ MATI was developed by Dr. Junzhong Xu at Vanderbilt University Medical Center. P
 | `+mati/` | Source code of the MATI package |
 | `matiGUI.mlapp` | Source of the GUI |
 | `LICENSE.md` | License |
+
+# What is new in v1.1.1
+
+- The acquired signals and the model signals are now normalized in the same way before fitting. In v1.1, S(b=0) was extrapolated from b>0 for the acquired signals only, which biased the fitted parameters; for example, v_in was too high. **Fitted values therefore differ from v1.1.** This affects IMPULSED, JOINT, EXCHANGE, and VERDICT.
+- If "Remove IVIM" is "no" (`fitopts.flag.deivim = 'n'`), signals are divided by the measured b=0 signal of each diffusion time. If it is "yes" (`'y'`), S(b=0) is extrapolated for both the acquired signals and the model signals.
+- "Remove IVIM" is now "no" by default for IMPULSED and EXCHANGE in scripts, as it already was for JOINT and the GUI.
+- To reproduce v1.1 results, set `fitopts.flag.normalization = 'v1.1'` and set `fitopts.flag.deivim` to the value used with v1.1.
 
 # What is new in v1.1
 

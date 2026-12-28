@@ -17,3 +17,6 @@ slprj/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Private folder for trying new methods and data; never published
+/work/

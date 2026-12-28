@@ -7,17 +7,17 @@ function dictionary = CreateDictionary(this, model)
 %       dictionary: a struct that contains signal dictionary and each parameter dictionary. All are in the same order
 % -------------------------------------------------------------------------------------------------------------------------
 
-    % calculate signal dictionary. A large dictionary is calculated in blocks along the last parameter to limit memory usage. This does not change the results
+    % calculate signal dictionary. The signals are normalized in the same way as the acquired data (see mati.dMRI.NormalizeSignal). A large dictionary is calculated in blocks along the last parameter to limit memory usage. This does not change the results
     parms = this.fitopts.dictionary.parms ; 
     Nlast = numel(parms{end}) ;                                                      % # of values of the last parameter
     Ncomb = prod(cellfun(@numel, parms(1:end-1))) ;                    % # of combinations of all other parameters
     Nblock = max(1, floor(1e6 / Ncomb)) ;                                    % # of values of the last parameter in each block
     if Nblock >= Nlast
-        dictionary.signal = single(feval(this.model.FcnSignal, parms, model)') ; 
+        dictionary.signal = single(mati.dMRI.NormalizeSignal(feval(this.model.FcnSignal, parms, model)', model.pulse, this.fitopts, true)) ; 
     else
         for n = 1:Nblock:Nlast
             parmsBlock = parms ; parmsBlock{end} = parms{end}(n:min(n+Nblock-1, Nlast)) ; 
-            tmp = single(feval(this.model.FcnSignal, parmsBlock, model)') ; 
+            tmp = single(mati.dMRI.NormalizeSignal(feval(this.model.FcnSignal, parmsBlock, model)', model.pulse, this.fitopts, true)) ; 
             if n == 1, dictionary.signal = zeros([Ncomb*Nlast, size(tmp,2)], 'single') ; end
             dictionary.signal((n-1)*Ncomb+(1:size(tmp,1)), :) = tmp ; 
         end

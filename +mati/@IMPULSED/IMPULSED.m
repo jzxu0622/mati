@@ -130,7 +130,7 @@ classdef IMPULSED < mati.SignalModel
             this.defaultFitopts.flag.denoise = 'y' ; 
             this.defaultFitopts.flag.degibbs = 'n' ; 
             this.defaultFitopts.flag.normalization = 'y' ; 
-            this.defaultFitopts.flag.deivim = 'y' ; 
+            this.defaultFitopts.flag.deivim = 'n' ; 
             this.defaultFitopts.flag.getADC = 'y' ; 
             this.defaultFitopts.flag.postProcess = 'y' ; 
             this.defaultFitopts.flag.multistart = 'n' ; 

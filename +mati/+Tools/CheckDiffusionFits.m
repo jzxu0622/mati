@@ -47,7 +47,11 @@ function CheckDiffusionFits(model, data, fitout, nz, nim)
                 fitParms(nParm) = fitout.(model.parmsLabels(nParm))(nx,ny,nz) ; 
                 titleString = [titleString, sprintf('%s=%.2f, ',model.parmsLabels(nParm), fitParms(nParm))] ; 
             end
-            mati.Tools.ShowDiffusionSignal(model.pulse, model.FcnSignal(fitParms, model) ,'line')
+            signalFit = model.FcnSignal(fitParms, model) ; 
+            if isfield(fitout, 'fitopts')       % normalized in the same way as the acquired signal
+                signalFit = mati.dMRI.NormalizeSignal(signalFit', model.pulse, fitout.fitopts, true)' ; 
+            end
+            mati.Tools.ShowDiffusionSignal(model.pulse, signalFit ,'line')
             set(hsp3, 'yscale', 'log', 'ylim', [0 1.1]) ; 
             title(titleString)
         catch

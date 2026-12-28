@@ -21,6 +21,7 @@ classdef dMRI < mati.SignalModel
         out = FitADC(data, fitpars, fitout) ; 
         out = FitDDR(fitout) ; 
         [fitPars, data, fitOut] = PreProcess_DWI(fitPars, data) ;         
+        [signal, S0] = NormalizeSignal(signal, pulse, fitopts, isModel) ; 
         out = Signal_dMRI_1compt_d_Din(parms, model) ; 
         out = Signal_dMRI_1comptHollow_din_dout_Din(parms, model) ; 
         out = Signal_dMRI_monoExp(parms, model) ; 

@@ -48,8 +48,9 @@ function [out,this] = Fit(this, data)
         [this, data, fitOut] = this.model.FcnPreProcess(this, data) ; 
     end
 
-    % output normalized/corrected data
+    % output normalized/corrected data and the options that were used
     out.data = data ; 
+    out.fitopts = rmfield(this.fitopts, intersect(fieldnames(this.fitopts), {'dictionary','priorDist'})) ; 
 
     %% fitting preparation 
     % preparation of output parametric maps
