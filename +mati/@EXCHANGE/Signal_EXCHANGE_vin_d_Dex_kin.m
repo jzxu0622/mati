@@ -31,7 +31,6 @@ function out = Signal_EXCHANGE_vin_d_Dex_kin( parms, model )
     elseif isnumeric(parms)    % input matrix
         if size(parms,1) ~= 4, error('%s: The input parms should be a 4 x N numetric array', mfilename) ; end
         vin = parms(1,:) ;         d = parms(2,:) ;         Dex = parms(3,:) ;         kin = parms(4,:) ; 
-        [vin, d, Dex, kin] = ndgrid(vin, d, Dex, kin) ; 
         vin = vin(:)' ; d = d(:)' ; Dex = Dex(:)' ; kin = kin(:)' ; 
     else
         error('%s: The input parms should be either a cell array or a 4xN numetric array',mfilename) ;

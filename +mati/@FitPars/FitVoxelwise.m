@@ -82,7 +82,8 @@ function  [x, resnorm] = run_optimization(this,signal, sigma, NumStarts)
             % create optimization problem
             switch this.fitopts.solverName
                 case {'lsqcurvefit'}         % the simple least-square curve fitting. It actualy calls lsqnonlin() 
-                    problem = createOptimProblem('lsqcurvefit','x0',this.fitopts.x0,'objective',this.model.FcnSignal,'lb',this.fitopts.lb,'ub',this.fitopts.ub,'xdata',this.model,'ydata',double(signal),'options',this.fitopts.options);
+                    FcnSignal = @(parms, model)mati.dMRI.NormalizeSignal(model.FcnSignal(parms, model)', model.pulse, this.fitopts, true)' ;     % normalized in the same way as the acquired data
+                    problem = createOptimProblem('lsqcurvefit','x0',this.fitopts.x0,'objective',FcnSignal,'lb',this.fitopts.lb,'ub',this.fitopts.ub,'xdata',this.model,'ydata',double(signal),'options',this.fitopts.options);
                 case {'lsqnonlin'}
                     ObjectiveFcn = @(parms)mati.FitPars.ObjectiveFcn(parms, this, signal, sigma) ; 
                     problem = createOptimProblem(this.fitopts.solverName,'x0',this.fitopts.x0,'objective',ObjectiveFcn,'lb',this.fitopts.lb,'ub',this.fitopts.ub,'options',this.fitopts.options);
